@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en" data-build="preview">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Explore the EduSync student planner. Organize homework, subject notes and study time in one place. Try the sample dashboard or see a guided demo.">
+  <meta name="theme-color" content="#13364d">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="EduSync — All your study plans. One clear place.">
+  <meta property="og:description" content="Try a personal homework list, study timetable and subject notes. A student planner for independent learners.">
+  <meta name="robots" content="noindex,follow">
+  <title>EduSync — Student study planner, homework tracker and notes</title>
+  <link rel="icon" type="image/png" href="./assets/book.png">
+  <link rel="stylesheet" href="./assets/landing.css">
+  <script src="./assets/planner.js" defer></script>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to study planner</a>
+<header class="topbar">
+  <div class="shell header-row">
+    <a href="#top" class="wordmark" aria-label="EduSync home">
+      <svg class="diamond" viewBox="0 0 22 28" aria-hidden="true"><path d="M11 0 22 14 11 28 0 14Z" fill="#0c948f"/><path d="M11 3.5 19.3 14 11 24.5 2.7 14Z" fill="none" stroke="#b4ece7" stroke-width="1"/></svg>
+      <span>Edu<b>Sync</b></span>
+    </a>
+    <nav id="main-links" aria-label="Main navigation">
+      <a href="#features">Features</a><a href="#how">How it works</a><a href="#pricing">Pricing</a><a href="#faq">FAQs</a>
+    </nav>
+    <div class="header-actions">
+      <a class="subtle" href="#how">See how it works</a>
+      <a class="button primary" href="#trial" data-open="trial">Start free trial</a>
+      <button type="button" id="menu" aria-controls="main-links" aria-expanded="false" aria-label="Navigation menu"><svg width="23" height="23" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg></button>
+    </div>
+  </div>
+</header>
+<main id="main" tabindex="-1">
+  <section class="hero" aria-labelledby="headline">
+    <div class="shell hero-grid">
+      <div class="pitch">
+        <div class="eyebrow"><i></i>Built around independent students</div>
+        <h1 id="headline"><span>All your study</span> <span>plans.</span> <em>One clear place.</em></h1>
+        <p class="intro">Keep homework, assignment deadlines, notes and study timetables together in your own personal workspace.</p>
+        <div class="actions">
+          <a class="button primary" data-open="trial" href="#trial">Start 7-day free trial <span class="arrow" aria-hidden="true">→</span></a>
+          <a class="button secondary" data-open="demo" href="#demo">Book a demo</a>
+        </div>
+        <p class="micro"><strong>Proposed price after exploration: PKR 300/month.</strong><br>No teacher or school account needed. Trial and demo are alternative ways to explore.</p>
+      </div>
+      <section id="dashboard" class="preview" aria-label="Interactive sample dashboard">
+        <div class="app">
+          <div class="apphead">
+            <div class="traffic" aria-hidden="true"><i></i><i></i><i></i></div>
+            <strong>EduSync dashboard · sample data</strong>
+          </div>
+          <div class="appbody">
+            <nav class="sidebar" aria-label="Dashboard sections">
+              <button data-pane="overview" aria-pressed="true">Dashboard</button>
+              <button data-pane="subjects" aria-pressed="false">My subjects</button>
+              <button data-pane="homework" aria-pressed="false">Homework</button>
+              <button data-pane="plan" aria-pressed="false">Study plan</button>
+              <button data-pane="notes" aria-pressed="false">My notes</button>
+              <button data-pane="progress" aria-pressed="false">Progress</button>
+            </nav>
+            <div class="workspace">
+              <div class="today" id="today">
+                <h2>Today</h2>
+                <div class="next-card"><strong>Next deadline</strong><span id="next-task">English essay - Mon</span></div>
+                <button class="today-card" data-pane="plan"><strong>My timetable</strong><span id="session-count">3 sessions today</span></button>
+                <button class="today-card" data-pane="homework"><strong>Homework</strong><span id="due-count">4 pending tasks</span></button>
+                <button class="today-card" data-pane="notes"><strong>Notes</strong><span>3 subjects</span></button>
+                <button class="button primary mobile-add" data-add>Add a task</button>
+                <div class="mobile-options"><button data-pane="subjects">My subjects</button><button data-pane="progress">Progress</button></div>
+              </div>
+              <section id="overview" class="overview">
+                <h2>Here's your study overview.</h2>
+                <p class="hint">A calm start to your learning day.</p>
+                <div class="stats">
+                  <button data-pane="subjects"><b>03</b><span>Subjects</span></button>
+                  <button data-pane="homework"><b id="task-count">04</b><span>Tasks this week</span></button>
+                  <button data-pane="plan"><b id="block-count">02</b><span>Study blocks</span></button>
+                </div>
+                <div class="assignments">
+                  <button class="inbox-title" data-pane="homework">Upcoming assignments</button>
+                  <div id="next-list">
+                    <label class="task"><input type="checkbox" data-check="0"><span>English essay</span><small>Monday</small></label>
+                    <label class="task"><input type="checkbox" data-check="1"><span>Math worksheet</span><small>Tuesday</small></label>
+                    <label class="task"><input type="checkbox" data-check="2"><span>Science revision</span><small>Thursday</small></label>
+                  </div>
+                </div>
+              </section>
+              <div id="detail" hidden>
+                <button type="button" class="back" data-pane="overview">Back to dashboard</button>
+                <h2 id="panel-title" tabindex="-1">Homework</h2>
+                <div id="panel-body"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <aside class="floater" id="floater">
+          <span class="stamp" aria-hidden="true">✓</span><span><b>A clearer study routine</b><br>All tasks in one view</span>
+        </aside>
+        <p class="sr-only" id="status" role="status"></p>
+      </section>
+    </div>
+  </section>
+  <noscript><p class="shell noscript">Enable JavaScript to use the sample planner and preview the trial or demo.</p></noscript>
+  <section class="shell section" id="features">
+    <div class="section-head"><p class="overline">Essential student tools</p><h2>Less switching between apps. More room to study.</h2>
+    <p>Try the sample planner with English, math and science. Open a tool to see how it works.</p></div>
+    <div class="columns features">
+      <article>
+        <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="4" width="22" height="24" rx="4"/><path d="m10 16 4 4 8-9"/></svg>
+        <h3>Homework &amp; assignment tracker</h3>
+        <p>See what’s coming up, add an assignment and check off finished work.</p>
+        <button data-pane="homework">Open homework</button>
+      </article>
+      <article>
+        <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="6" width="26" height="23" rx="4"/><path d="M3 13h26M10 3v6m12-6v6M10 18h2m5 0h3m-10 5h2"/></svg>
+        <h3>Personal study timetable</h3>
+        <p>Give each subject a study block. Check today’s sessions and make time for a break.</p>
+        <button data-pane="plan">Open timetable</button>
+      </article>
+      <article>
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7 4h19v24H7a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3Zm3 0v24m5-17h6m-6 6h5"/></svg>
+        <h3>Notes &amp; progress</h3>
+        <p>Write a note for each subject. Review what you’ve completed at your own pace.</p>
+        <button data-pane="notes">Open notes</button>
+      </article>
+    </div>
+  </section>
+  <section class="wash" id="how">
+    <div class="shell section">
+      <div class="section-head"><p class="overline">How EduSync works</p><h2>Try it your way, then decide.</h2></div>
+      <ol class="columns steps">
+        <li><h3>Choose a trial or demo</h3><p>Explore on your own for seven days or start with a guided tour of a study week.</p></li>
+        <li><h3>Organize your learning</h3><p>Put a deadline on the list, find time to work on it and keep the right notes nearby.</p></li>
+        <li><h3>Subscribe if it fits</h3><p>The proposed plan costs PKR 300 a month per student. The preview takes no payments.</p></li>
+      </ol>
+      <button class="button secondary" data-tour>Take a guided tour</button>
+    </div>
+  </section>
+  <section class="shell section pricing" id="pricing">
+    <div>
+      <p class="overline">Transparent pricing</p><h2>One plan for individual students.</h2>
+      <p>Use EduSync at school, college, university or while studying independently. No school account is required.</p>
+      <p>A younger learner can explore the example planner. A parent or guardian handles any future sign-up or purchase.</p>
+      <button class="under" data-info="terms">Trial and cancellation terms</button>
+    </div>
+    <div class="pricebox">
+      <p>Proposed monthly plan</p>
+      <strong>PKR 300 <small>/ student / month</small></strong>
+      <ul><li>Subjects and personal notes</li><li>Homework and assignment tracking</li><li>Study planner and progress view</li></ul>
+      <div class="actions"><a id="trial" class="button primary" href="#trial" data-open="trial">Start 7-day free trial</a><a class="button secondary" id="demo" href="#demo" data-open="demo">Book a demo</a></div>
+      <small>Sample sign-ups only. No card or automatic charge.</small>
+    </div>
+  </section>
+  <section class="wash" id="faq">
+    <div class="shell section faq">
+      <div><p class="overline">FAQs</p><h2>Questions students may ask</h2></div>
+      <div>
+        <details open><summary>Do I need my school to join?</summary><p>No. Each student manages their own timetable, assignments and notes.</p></details>
+        <details><summary>Is EduSync free forever?</summary><p>The proposed offer starts with a free seven-day trial or demo. Continuing would cost PKR 300 per month. There is no permanent free plan.</p></details>
+        <details><summary>Can younger students use it?</summary><p>Yes. The sample planner is open to all learners. Keep personal information out of the demo. A parent or guardian should manage future contact for a younger student.</p></details>
+        <details><summary>What happens to my sample work?</summary><p>Your practice tasks, notes and schedule stay on this page. Reloading or resetting clears the changes. Use fictional examples only.</p>
+        <button data-reset class="under">Reset the sample planner</button></details>
+        <details><summary>Does this book a real demo?</summary><p>This academic preview uses fictional entries. It cannot reserve a meeting, send a real email or create a paid subscription.</p></details>
+      </div>
+    </div>
+  </section>
+  <section class="closing"><div class="shell"><h2>Plan your studies. Own your progress.</h2><div class="actions">
+    <a class="button primary" href="#trial" data-open="trial">Start 7-day free trial</a>
+    <a class="button secondary" href="#demo" data-open="demo">Book a demo</a>
+  </div></div></section>
+</main>
+<footer class="shell foot">
+  <a href="#top" class="book-logo"><img src="./assets/book.png" alt="" width="47" height="29"><span>Edu<b>Sync</b></span></a>
+  <small>Academic preview · Sample data only · No payments</small>
+  <nav aria-label="Footer"><button data-info="privacy">Privacy</button><button data-info="terms">Terms</button><a href="#top">Back to top</a></nav>
+</footer>
+<dialog id="dialog" aria-labelledby="dialog-title">
+  <div class="dialog-head"><strong>EduSync</strong><button type="button" class="close" id="close" aria-label="Close dialog">×</button></div>
+  <div id="dialog-body"></div>
+</dialog>
+<aside id="tour" hidden aria-label="Guided tour">
+  <p id="tour-label" aria-live="polite"></p>
+  <div><button id="tour-end">End tour</button><button id="tour-next" class="button primary">Next</button></div>
+</aside>
+</body>
+</html>
