@@ -1,1 +1,17 @@
-{"framework":"vite","functions":{"api/lms.js":{"includeFiles":"database/EduSync-Workbench.sql"}},"rewrites":[{"source":"/api/:route*","destination":"/api/lms?route=:route*"}]}
+{
+  "framework": "vite",
+  "functions": {
+    "api/lms.js": {
+      "includeFiles": "database/EduSync-Workbench.sql"
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/api/:route*",
+      "destination": "/api/lms?route=:route*"
+    }
+  ],
+  "buildCommand": "npm run build",
+  "installCommand": "npm ci",
+  "outputDirectory": "dist"
+}
