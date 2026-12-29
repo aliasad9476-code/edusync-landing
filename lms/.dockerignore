@@ -1,0 +1,12 @@
+node_modules/
+.env
+.env.*
+data
+qa
+.git
+reference
+tests
+test-results
+*.db*
+*.sqlite*
+*.log

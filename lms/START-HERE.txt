@@ -1,0 +1,47 @@
+EduSync LMS  |  MySQL Workbench se project kaise chalayein
+
+Pehle ZIP extract kar lein. Node.js 24.15+ (24.x), MySQL Server 8.0.18+
+aur MySQL Workbench 8.0 chahiye. Laptop par MySQL Server start karein.
+
+1. MySQL Workbench mein apni local connection open karein.
+   File > Open SQL Script se database/EduSync-Workbench.sql kholein.
+   Koi text select kiye baghair poore script ka lightning button dabayein.
+   SCHEMAS refresh karein. edusync_lms mein 17 tables aur 3 views honge.
+
+2. Usi connection par database/02-local-user.sql pehli baar run karein.
+   Is ke liye local database administrator ki permission chahiye.
+   Pehle result mein edusync_app ka generated password milega.
+   Aakhri result mein edusync_server_key ki poori value milegi.
+   Dono ko private rakhein. Password sirf pehli baar dikhta hai.
+   Agar pehle se MySQL app account hai to README.md mein alternate setup dekhein.
+
+3. EduSync-MySQL folder mein terminal khol kar ye commands ek ek kar ke chalayein.
+
+   npm ci
+   npm run setup
+   npm start
+
+   Setup mein host, port aur username ke defaults sahi hon to Enter dabayein.
+   Phir step 2 ka password aur server key paste karein.
+   Password type karte waqt screen par characters nazar nahi aayenge.
+   Windows mein pehle do steps ke baad START-WINDOWS.cmd bhi chala sakte hain.
+
+4. Browser mein http://127.0.0.1:3000 kholein.
+   Explore sample planner se bina account ke demo dekhein.
+   Workbench mein database/03-demo-reports.sql chala kar records dekhein.
+   Homework complete kar ke query phir chalayein. Result update ho jayega.
+   Sign out ya 2 ghante baad sample records delete ho jate hain.
+
+5. Personal account ka data MySQL Server mein save hota hai.
+   Under-18 students guardian ki madad se registration complete karein.
+   Local test mailbox ke liye alag terminal mein node scripts/ops.js mail
+   chalayein. Guardian approval link sirf guardian ke liye hai.
+   PKR 300 checkout test mode mein hai. Asli payment nahi hoti.
+
+6. Server band karne ke liye Ctrl+C dabayein. Dobara npm start chalayein.
+   Source edit karne ke liye npm run dev use karein.
+   Apni .env file, database backup aur passwords kisi ko share na karein.
+
+Purane SQLite project ka personal data transfer karna ho to blank MySQL
+schema mein import ka tareeqa docs/OPERATIONS.md mein hai.
+Agar edusync_server_key khali ho ya password dobara chahiye to README.md dekhein.

@@ -1,0 +1,32 @@
+digraph EduSync {
+ graph [rankdir=LR, bgcolor="#f7fafc", pad=.38, nodesep=.28, ranksep=.88, splines=polyline, labelloc=t, labeljust=l, fontname="Lato Bold", fontsize=24, fontcolor="#13364d", label="EduSync    /    Student database\l "];
+ node [shape=Mrecord, style=filled, color="#a8c7d5", fillcolor="#ffffff", fontcolor="#13364d", fontname="Lato", fontsize=11, width=1.95, margin="0.14,0.09"];
+ edge [dir=both, arrowtail=teetee, arrowhead=crow, arrowsize=.64, color="#6093a8", penwidth=1.05];
+ users [fillcolor="#13364d",fontcolor="#ffffff",label="{users|PK   id\l      email · name\l      path · trial_end\l      paid_end\l}"];
+ subjects [fillcolor="#ccf2ec",label="{subjects|PK   id\lFK   owner\l      title · color\l}"];
+ sessions [label="{sessions|PK   digest\lFK   owner\l}"];
+ tokens [label="{tokens|PK   digest\lFK   owner\l}"];
+ outbox [label="{outbox|PK   id\lFK   owner (optional)\l}"];
+ tickets [label="{tickets|PK   id\lFK   owner\l}"];
+ orders [label="{orders|PK   id\lFK   owner\l      amount · status\l}"];
+ alerts [label="{alerts|PK   owner + event_key\lFK   owner\l}"];
+ bookings [fillcolor="#fff0cf",label="{bookings|PK   id\l      slot · status\l      Before registration\l}"];
+ tasks [fillcolor="#e7f7f5",label="{tasks|PK   id\lFK   owner · subject\l      due_date · due_time\l}"];
+ study_sessions [fillcolor="#e7f7f5",label="{study_sessions|PK   id\lFK   owner · subject\l      study_date · duration\l}"];
+ notes [fillcolor="#e7f7f5",label="{notes|PK   id\lFK   owner · subject\l      body · pinned\l}"];
+ files [label="{files|PK   id\lFK   note\l      name · content\l}"];
+ goals [fillcolor="#e7f7f5",label="{goals|PK   id\lFK   owner · subject\l      target · progress\l}"];
+ quizzes [fillcolor="#e7f7f5",label="{quizzes|PK   id\lFK   owner · subject\l      title\l}"];
+ quiz_questions [label="{quiz_questions|PK   quiz + question_no\lFK   quiz\l}"];
+ quiz_attempts [label="{quiz_attempts|PK   id\lFK   owner + quiz\l      score · total\l}"];
+ {rank=same; users;bookings;}
+ {rank=same; sessions;tokens;subjects;outbox;tickets;orders;alerts;}
+ {rank=same; tasks;notes;goals;study_sessions;quizzes;}
+ {rank=same; files;quiz_questions;quiz_attempts;}
+ users -> {subjects sessions tokens orders tickets alerts};
+ users -> outbox [arrowtail=odottee];
+ users -> {tasks goals notes study_sessions quizzes} [color="#b9cdd6"];
+ subjects -> {tasks goals notes study_sessions quizzes} [color="#087f7a",arrowtail=odottee];
+ notes -> files;
+ quizzes -> {quiz_questions quiz_attempts};
+}

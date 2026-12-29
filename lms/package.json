@@ -1,0 +1,39 @@
+{
+  "name": "edusync-lms",
+  "version": "1.0.0",
+  "type": "module",
+  "private": true,
+  "description": "Personal student LMS with MySQL Server and MySQL Workbench scripts",
+  "engines": {
+    "node": "^24.15.0 || >=26.0.0"
+  },
+  "scripts": {
+    "build": "vite build",
+    "start": "node server/index.js",
+    "dev": "node server/index.js --dev",
+    "test": "node --test tests/api.test.js",
+    "ops": "node scripts/ops.js",
+    "check": "npm run build && npm test && npm run test:ui",
+    "test:ui": "node --test tests/interface.test.js",
+    "test:browser": "playwright test",
+    "doctor": "node scripts/doctor.js",
+    "setup": "node scripts/setup.js",
+    "db:init": "node scripts/init.js",
+    "migrate:sqlite": "node scripts/import-sqlite.js"
+  },
+  "dependencies": {
+    "lucide-react": "^1.94.0",
+    "mysql2": "^3.27.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/user-event": "^14.6.15",
+    "@vitejs/plugin-react": "^5.2.0",
+    "jsdom": "^31.3.0",
+    "prettier": "^3.10.3",
+    "vite": "^7.3.8"
+  }
+}
